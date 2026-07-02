@@ -216,7 +216,7 @@ export async function POST(request) {
       htmlContent += generateSectionHtml("s4", "4. Section Centre de presse", s4_fields);
       htmlContent += generateSectionHtml("s5", "5. Formulaire d'inscription unifié", s5_fields);
       htmlContent += generateSectionHtml("s6", "6. Rédactions & Textes légaux", s6_fields);
-      htmlContent += generateSectionHtml("s7", "7. Back Office & Emails");
+      htmlContent += generateSectionHtml("s7", "7. Back Office & Emails", s7_fields);
 
       htmlContent += `
           <div style="margin-top: 30px; padding: 15px; background-color: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 11px; color: #64748b; text-align: center;">
@@ -232,9 +232,15 @@ export async function POST(request) {
         html: htmlContent,
       });
 
-      console.log("Email sent successfully via Resend:", response);
-      emailSent = true;
-      emailMessage = 'Email envoyé avec succès !';
+      if (response.error) {
+        console.error("Resend API error:", response.error);
+        emailSent = false;
+        emailMessage = `Erreur Resend : ${response.error.message}`;
+      } else {
+        console.log("Email sent successfully via Resend:", response.data);
+        emailSent = true;
+        emailMessage = 'Email envoyé avec succès !';
+      }
     } else {
       console.warn("RESEND_API_KEY is not configured or is default. Skipping email delivery.");
       emailMessage = 'Sauvegardé localement (Configuration Resend manquante)';
