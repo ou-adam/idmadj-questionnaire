@@ -193,12 +193,15 @@ export default function Home() {
         body: JSON.stringify(formData),
       });
 
-      if (!response.ok) throw new Error('Submission failed');
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.error || 'Submission failed');
+      }
 
       setSubmitted(true);
     } catch (error) {
       console.error(error);
-      alert('Erreur lors de la soumission. Veuillez réessayer.');
+      alert(`Erreur lors de la soumission : ${error.message}`);
     } finally {
       setSubmitting(false);
     }
