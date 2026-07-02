@@ -321,20 +321,13 @@ export default function Home() {
                   <span className="badge badge-required">{t.requiredTag}</span>
                   <span className="badge badge-file">{t.fileTag}</span>
                 </div>
-                <div className="file-upload-zone">
-                  <svg className="file-upload-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" y1="3" x2="12" y2="15" />
-                  </svg>
-                  <p className="file-upload-text">{uploadStatus.q0_1 === 'uploading' ? t.uploadingText : t.uploadPlaceholder}</p>
-                  <input type="file" className="file-upload-input" accept="image/png, image/svg+xml" onChange={(e) => handleFileUpload('q0_1', e.target.files[0])} />
-                </div>
-                {formData.q0_1 && (
-                  <div className="upload-success-indicator">
-                    <span>✓</span> {t.uploadedText} <a href={formData.q0_1} target="_blank" className="file-link">{formData.q0_1.split('/').pop()}</a>
-                  </div>
-                )}
+                <input 
+                  type="text" 
+                  className="input-text" 
+                  placeholder={lang === 'fr' ? "Ex: https://drive.google.com/... (Lien du logo)" : "مثال: https://drive.google.com/... (رابط الشعار)"} 
+                  value={formData.q0_1} 
+                  onChange={(e) => handleInputChange('q0_1', e.target.value)} 
+                />
               </div>
 
               {/* Q0.2 Logo Organisateur */}
@@ -344,20 +337,13 @@ export default function Home() {
                   <span className="badge badge-required">{t.requiredTag}</span>
                   <span className="badge badge-file">{t.fileTag}</span>
                 </div>
-                <div className="file-upload-zone">
-                  <svg className="file-upload-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" y1="3" x2="12" y2="15" />
-                  </svg>
-                  <p className="file-upload-text">{uploadStatus.q0_2 === 'uploading' ? t.uploadingText : t.uploadPlaceholder}</p>
-                  <input type="file" className="file-upload-input" accept="image/*" onChange={(e) => handleFileUpload('q0_2', e.target.files[0])} />
-                </div>
-                {formData.q0_2 && (
-                  <div className="upload-success-indicator">
-                    <span>✓</span> {t.uploadedText} <a href={formData.q0_2} target="_blank" className="file-link">{formData.q0_2.split('/').pop()}</a>
-                  </div>
-                )}
+                <input 
+                  type="text" 
+                  className="input-text" 
+                  placeholder={lang === 'fr' ? "Ex: https://drive.google.com/... (Lien du logo)" : "مثال: https://drive.google.com/... (رابط الشعار)"} 
+                  value={formData.q0_2} 
+                  onChange={(e) => handleInputChange('q0_2', e.target.value)} 
+                />
               </div>
 
               {/* Q0.3 Nom complet Event (Bilingue) */}
@@ -429,20 +415,13 @@ export default function Home() {
                   <span className="badge badge-optional">{t.optionalTag}</span>
                   <span className="badge badge-file">{t.fileTag}</span>
                 </div>
-                <div className="file-upload-zone">
-                  <svg className="file-upload-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" y1="3" x2="12" y2="15" />
-                  </svg>
-                  <p className="file-upload-text">{uploadStatus.q0_6 === 'uploading' ? t.uploadingText : t.uploadPlaceholder}</p>
-                  <input type="file" className="file-upload-input" accept=".pdf,.ai,.zip" onChange={(e) => handleFileUpload('q0_6', e.target.files[0])} />
-                </div>
-                {formData.q0_6 && (
-                  <div className="upload-success-indicator">
-                    <span>✓</span> {t.uploadedText} <a href={formData.q0_6} target="_blank" className="file-link">{formData.q0_6.split('/').pop()}</a>
-                  </div>
-                )}
+                <input 
+                  type="text" 
+                  className="input-text" 
+                  placeholder={lang === 'fr' ? "Ex: https://drive.google.com/... (Lien de la charte graphique)" : "مثال: https://drive.google.com/... (رابط الميثاق البصري)"} 
+                  value={formData.q0_6} 
+                  onChange={(e) => handleInputChange('q0_6', e.target.value)} 
+                />
               </div>
 
               {/* Q0.7 Chiffres clés */}
@@ -533,34 +512,17 @@ export default function Home() {
                     </div>
                     <div>
                       <span className="form-label" style={{ fontSize: '0.8rem' }}>{t.fields.q0_10_logo}</span>
-                      <div className="file-upload-zone" style={{ padding: '0.8rem' }}>
-                        <p className="file-upload-text" style={{ fontSize: '0.75rem' }}>
-                          {uploadStatus[`sponsor_logo_${idx}`] === 'uploading' ? t.uploadingText : t.uploadPlaceholder}
-                        </p>
-                        <input type="file" className="file-upload-input" accept="image/*" onChange={async (e) => {
-                          const file = e.target.files[0];
-                          if (!file) return;
-                          setUploadStatus(prev => ({ ...prev, [`sponsor_logo_${idx}`]: 'uploading' }));
-                          try {
-                            const response = await fetch(`/api/upload?filename=${encodeURIComponent(file.name)}`, {
-                              method: 'POST',
-                              body: file
-                            });
-                            const result = await response.json();
-                            const updated = [...formData.q0_10];
-                            updated[idx].logo = result.url;
-                            handleInputChange('q0_10', updated);
-                            setUploadStatus(prev => ({ ...prev, [`sponsor_logo_${idx}`]: 'success' }));
-                          } catch (err) {
-                            setUploadStatus(prev => ({ ...prev, [`sponsor_logo_${idx}`]: 'error' }));
-                          }
-                        }} />
-                      </div>
-                      {sponsor.logo && (
-                        <div className="upload-success-indicator" style={{ fontSize: '0.75rem' }}>
-                          <span>✓</span> Logo: <a href={sponsor.logo} target="_blank" className="file-link">{sponsor.logo.split('/').pop()}</a>
-                        </div>
-                      )}
+                      <input 
+                        type="text" 
+                        className="input-text" 
+                        placeholder={lang === 'fr' ? "Ex: https://drive.google.com/... (Lien du logo)" : "مثال: https://drive.google.com/... (رابط الشعار)"} 
+                        value={sponsor.logo || ''} 
+                        onChange={(e) => {
+                          const updated = [...formData.q0_10];
+                          updated[idx].logo = e.target.value;
+                          handleInputChange('q0_10', updated);
+                        }} 
+                      />
                     </div>
                     <button className="remove-btn" onClick={() => {
                       const updated = formData.q0_10.filter((_, i) => i !== idx);
@@ -611,20 +573,13 @@ export default function Home() {
                   <span className="badge badge-optional">{t.optionalTag}</span>
                   <span className="badge badge-file">{t.fileTag}</span>
                 </div>
-                <div className="file-upload-zone">
-                  <svg className="file-upload-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" y1="3" x2="12" y2="15" />
-                  </svg>
-                  <p className="file-upload-text">{uploadStatus.q1_3 === 'uploading' ? t.uploadingText : t.uploadPlaceholder}</p>
-                  <input type="file" className="file-upload-input" accept="image/*" onChange={(e) => handleFileUpload('q1_3', e.target.files[0])} />
-                </div>
-                {formData.q1_3 && (
-                  <div className="upload-success-indicator">
-                    <span>✓</span> {t.uploadedText} <a href={formData.q1_3} target="_blank" className="file-link">{formData.q1_3.split('/').pop()}</a>
-                  </div>
-                )}
+                <input 
+                  type="text" 
+                  className="input-text" 
+                  placeholder={lang === 'fr' ? "Ex: https://drive.google.com/... (Lien de l'image de fond)" : "مثال: https://drive.google.com/... (رابط صورة الخلفية)"} 
+                  value={formData.q1_3} 
+                  onChange={(e) => handleInputChange('q1_3', e.target.value)} 
+                />
               </div>
 
               {/* Q1.4 Button Action */}
@@ -757,25 +712,28 @@ export default function Home() {
                   <span className="badge badge-optional">{t.optionalTag}</span>
                   <span className="badge badge-file">{t.fileTag}</span>
                 </div>
-                <div className="file-upload-zone">
-                  <svg className="file-upload-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" y1="3" x2="12" y2="15" />
-                  </svg>
-                  <p className="file-upload-text">{uploadStatus.q2_5 === 'uploading' ? t.uploadingText : t.uploadPlaceholder}</p>
-                  <input type="file" className="file-upload-input" multiple accept="image/*" onChange={(e) => handleMultiFileUpload('q2_5', e.target.files)} />
-                </div>
-                {(formData.q2_5 || []).length > 0 && (
-                  <div style={{ marginTop: '0.8rem' }}>
-                    <p style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--success)', marginBottom: '0.4rem' }}>{t.uploadedText}</p>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
-                      {formData.q2_5.map((url, idx) => (
-                        <a key={idx} href={url} target="_blank" className="file-link" style={{ fontSize: '0.8rem' }}>{url.split('/').pop()}</a>
-                      ))}
-                    </div>
+                {(formData.q2_5 || []).map((url, idx) => (
+                  <div key={idx} className="list-item-card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '0.5rem' }}>
+                    <input 
+                      type="text" 
+                      className="input-text" 
+                      placeholder={lang === 'fr' ? "Ex: https://drive.google.com/... (Lien d'image)" : "مثال: https://drive.google.com/... (رابط الصورة)"} 
+                      value={url || ''} 
+                      onChange={(e) => {
+                        const updated = [...formData.q2_5];
+                        updated[idx] = e.target.value;
+                        handleInputChange('q2_5', updated);
+                      }} 
+                    />
+                    <button className="remove-btn" style={{ margin: 0 }} onClick={() => {
+                      const updated = formData.q2_5.filter((_, i) => i !== idx);
+                      handleInputChange('q2_5', updated);
+                    }}>{t.removeBtn}</button>
                   </div>
-                )}
+                ))}
+                <button className="add-btn" onClick={() => {
+                  handleInputChange('q2_5', [...(formData.q2_5 || []), '']);
+                }}>+ {t.addBtn}</button>
               </div>
 
               {/* Q2.6 Mot du président */}
@@ -789,15 +747,13 @@ export default function Home() {
               </div>
               <div className="form-group">
                 <span className="form-label">{t.fields.q2_6_photo}</span>
-                <div className="file-upload-zone" style={{ padding: '1rem' }}>
-                  <p className="file-upload-text">{uploadStatus.q2_6_photo === 'uploading' ? t.uploadingText : t.uploadPlaceholder}</p>
-                  <input type="file" className="file-upload-input" accept="image/*" onChange={(e) => handleFileUpload('q2_6_photo', e.target.files[0])} />
-                </div>
-                {formData.q2_6_photo && (
-                  <div className="upload-success-indicator">
-                    <span>✓</span> Photo: <a href={formData.q2_6_photo} target="_blank" className="file-link">{formData.q2_6_photo.split('/').pop()}</a>
-                  </div>
-                )}
+                <input 
+                  type="text" 
+                  className="input-text" 
+                  placeholder={lang === 'fr' ? "Ex: https://drive.google.com/... (Photo du président)" : "مثال: https://drive.google.com/... (صورة رئيس المؤسسة)"} 
+                  value={formData.q2_6_photo} 
+                  onChange={(e) => handleInputChange('q2_6_photo', e.target.value)} 
+                />
               </div>
             </div>
           )}
@@ -895,20 +851,13 @@ export default function Home() {
                   <span className="badge badge-optional">{t.optionalTag}</span>
                   <span className="badge badge-file">{t.fileTag}</span>
                 </div>
-                <div className="file-upload-zone">
-                  <svg className="file-upload-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" y1="3" x2="12" y2="15" />
-                  </svg>
-                  <p className="file-upload-text">{uploadStatus.q3_5 === 'uploading' ? t.uploadingText : t.uploadPlaceholder}</p>
-                  <input type="file" className="file-upload-input" accept=".pdf" onChange={(e) => handleFileUpload('q3_5', e.target.files[0])} />
-                </div>
-                {formData.q3_5 && (
-                  <div className="upload-success-indicator">
-                    <span>✓</span> {t.uploadedText} <a href={formData.q3_5} target="_blank" className="file-link">{formData.q3_5.split('/').pop()}</a>
-                  </div>
-                )}
+                <input 
+                  type="text" 
+                  className="input-text" 
+                  placeholder={lang === 'fr' ? "Ex: https://drive.google.com/... (Lien PDF programme)" : "مثال: https://drive.google.com/... (رابط ملف البرنامج)"} 
+                  value={formData.q3_5} 
+                  onChange={(e) => handleInputChange('q3_5', e.target.value)} 
+                />
               </div>
             </div>
           )}
@@ -975,34 +924,17 @@ export default function Home() {
                     </div>
                     <div>
                       <span className="form-label" style={{ fontSize: '0.8rem' }}>{t.fields.q4_1_image}</span>
-                      <div className="file-upload-zone" style={{ padding: '0.8rem' }}>
-                        <p className="file-upload-text" style={{ fontSize: '0.75rem' }}>
-                          {uploadStatus[`news_img_${idx}`] === 'uploading' ? t.uploadingText : t.uploadPlaceholder}
-                        </p>
-                        <input type="file" className="file-upload-input" accept="image/*" onChange={async (e) => {
-                          const file = e.target.files[0];
-                          if (!file) return;
-                          setUploadStatus(prev => ({ ...prev, [`news_img_${idx}`]: 'uploading' }));
-                          try {
-                            const response = await fetch(`/api/upload?filename=${encodeURIComponent(file.name)}`, {
-                              method: 'POST',
-                              body: file
-                            });
-                            const result = await response.json();
-                            const updated = [...formData.q4_1];
-                            updated[idx].image = result.url;
-                            handleInputChange('q4_1', updated);
-                            setUploadStatus(prev => ({ ...prev, [`news_img_${idx}`]: 'success' }));
-                          } catch (err) {
-                            setUploadStatus(prev => ({ ...prev, [`news_img_${idx}`]: 'error' }));
-                          }
-                        }} />
-                      </div>
-                      {news.image && (
-                        <div className="upload-success-indicator" style={{ fontSize: '0.75rem' }}>
-                          <span>✓</span> Image: <a href={news.image} target="_blank" className="file-link">{news.image.split('/').pop()}</a>
-                        </div>
-                      )}
+                      <input 
+                        type="text" 
+                        className="input-text" 
+                        placeholder={lang === 'fr' ? "Ex: https://drive.google.com/... (Lien de l'image)" : "مثال: https://drive.google.com/... (رابط الصورة)"} 
+                        value={news.image || ''} 
+                        onChange={(e) => {
+                          const updated = [...formData.q4_1];
+                          updated[idx].image = e.target.value;
+                          handleInputChange('q4_1', updated);
+                        }} 
+                      />
                     </div>
                     <button className="remove-btn" onClick={() => {
                       const updated = formData.q4_1.filter((_, i) => i !== idx);
@@ -1022,24 +954,28 @@ export default function Home() {
                   <span className="badge badge-optional">{t.optionalTag}</span>
                   <span className="badge badge-file">{t.fileTag}</span>
                 </div>
-                <div className="file-upload-zone">
-                  <svg className="file-upload-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" y1="3" x2="12" y2="15" />
-                  </svg>
-                  <p className="file-upload-text">{uploadStatus.q4_2 === 'uploading' ? t.uploadingText : t.uploadPlaceholder}</p>
-                  <input type="file" className="file-upload-input" multiple accept="image/*" onChange={(e) => handleMultiFileUpload('q4_2', e.target.files)} />
-                </div>
-                {(formData.q4_2 || []).length > 0 && (
-                  <div style={{ marginTop: '0.8rem' }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
-                      {formData.q4_2.map((url, idx) => (
-                        <a key={idx} href={url} target="_blank" className="file-link" style={{ fontSize: '0.8rem' }}>{url.split('/').pop()}</a>
-                      ))}
-                    </div>
+                {(formData.q4_2 || []).map((url, idx) => (
+                  <div key={idx} className="list-item-card" style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '0.5rem' }}>
+                    <input 
+                      type="text" 
+                      className="input-text" 
+                      placeholder={lang === 'fr' ? "Ex: https://drive.google.com/... (Lien photo)" : "مثال: https://drive.google.com/... (رابط الصورة)"} 
+                      value={url || ''} 
+                      onChange={(e) => {
+                        const updated = [...formData.q4_2];
+                        updated[idx] = e.target.value;
+                        handleInputChange('q4_2', updated);
+                      }} 
+                    />
+                    <button className="remove-btn" style={{ margin: 0 }} onClick={() => {
+                      const updated = formData.q4_2.filter((_, i) => i !== idx);
+                      handleInputChange('q4_2', updated);
+                    }}>{t.removeBtn}</button>
                   </div>
-                )}
+                ))}
+                <button className="add-btn" onClick={() => {
+                  handleInputChange('q4_2', [...(formData.q4_2 || []), '']);
+                }}>+ {t.addBtn}</button>
               </div>
 
               {/* Q4.3 YouTube URLs (Dynamic List) */}
@@ -1070,20 +1006,13 @@ export default function Home() {
                   <span className="badge badge-optional">{t.optionalTag}</span>
                   <span className="badge badge-file">{t.fileTag}</span>
                 </div>
-                <div className="file-upload-zone">
-                  <svg className="file-upload-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" y1="3" x2="12" y2="15" />
-                  </svg>
-                  <p className="file-upload-text">{uploadStatus.q4_5 === 'uploading' ? t.uploadingText : t.uploadPlaceholder}</p>
-                  <input type="file" className="file-upload-input" accept=".zip,.pdf" onChange={(e) => handleFileUpload('q4_5', e.target.files[0])} />
-                </div>
-                {formData.q4_5 && (
-                  <div className="upload-success-indicator">
-                    <span>✓</span> {t.uploadedText} <a href={formData.q4_5} target="_blank" className="file-link">{formData.q4_5.split('/').pop()}</a>
-                  </div>
-                )}
+                <input 
+                  type="text" 
+                  className="input-text" 
+                  placeholder={lang === 'fr' ? "Ex: https://drive.google.com/... (Lien Dossier Presse)" : "مثال: https://drive.google.com/... (رابط الملف الصحفي)"} 
+                  value={formData.q4_5} 
+                  onChange={(e) => handleInputChange('q4_5', e.target.value)} 
+                />
               </div>
             </div>
           )}
